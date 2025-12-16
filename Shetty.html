@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VVCE Student Survey</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>VVCE Campus Experience and Well-being Survey</h1>
+        <p>Your honest feedback helps improve the campus environment.</p>
+    </header>
+
+    <form action="/submit-survey" method="POST">
+        
+        <fieldset>
+            <legend>Section 1: Demographics</legend>
+            
+            <div class="form-group">
+                <label for="branch">1. Which Department/Branch are you currently enrolled in?</label>
+                <select id="branch" name="branch" required>
+                    <option value="" disabled selected>Select your branch</option>
+                    <option value="cse">CSE</option>
+                    <option value="ece">ECE</option>
+                    <option value="me">Mechanical Engineering</option>
+                    <option value="civil">Civil Engineering</option>
+                    <option value="ise">ISE</option>
+                    <option value="eee">EEE</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="year">2. Which Academic Year are you in?</label>
+                <div class="radio-group">
+                    <input type="radio" id="year1" name="year" value="1" required><label for="year1">1st Year</label>
+                    <input type="radio" id="year2" name="year" value="2"><label for="year2">2nd Year</label>
+                    <input type="radio" id="year3" name="year" value="3"><label for="year3">3rd Year</label>
+                    <input type="radio" id="year4" name="year" value="4"><label for="year4">Final Year</label>
+                </div>
+            </div>
+        </fieldset>
+
+        <fieldset>
+            <legend>Section 2: Campus Experience</legend>
+            
+            <p class="instruction">Rate your satisfaction with the quality of teaching (1=Very Dissatisfied, 5=Very Satisfied)</p>
+            
+            <div class="likert-scale">
+                <label class="scale-label">1</label>
+                <label class="scale-label">2</label>
+                <label class="scale-label">3</label>
+                <label class="scale-label">4</label>
+                <label class="scale-label">5</label>
+            </div>
+
+            <div class="likert-scale">
+                <label for="teaching_q" class="question-label">Quality of Teaching:</label>
+                <input type="radio" id="teach1" name="teaching_quality" value="1" required><label for="teach1" class="scale-radio-label">1</label>
+                <input type="radio" id="teach2" name="teaching_quality" value="2"><label for="teach2" class="scale-radio-label">2</label>
+                <input type="radio" id="teach3" name="teaching_quality" value="3"><label for="teach3" class="scale-radio-label">3</label>
+                <input type="radio" id="teach4" name="teaching_quality" value="4"><label for="teach4" class="scale-radio-label">4</label>
+                <input type="radio" id="teach5" name="teaching_quality" value="5"><label for="teach5" class="scale-radio-label">5</label>
+            </div>
+
+            <div class="form-group">
+                <label for="improvement_suggestion">What is the one thing you feel VVCE should immediately improve?</label>
+                <textarea id="improvement_suggestion" name="improvement" rows="4"></textarea>
+            </div>
+
+        </fieldset>
+
+        <button type="submit">Submit Survey</button>
+
+    </form>
+
+    <footer>
+        <p>&copy; [Current Year] VVCE Student Council. All responses are confidential.</p>
+    </footer>
+</body>
+</html>
